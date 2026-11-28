@@ -165,7 +165,7 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
 }
 
 .modal {
-    display: none; /* Sembunyikan secara default */
+    display: none;
     position: fixed;
     z-index: 999;
     left: 0;
@@ -176,6 +176,10 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
     backdrop-filter: blur(5px);
     opacity: 0;
     transition: opacity 0.3s ease;
+    
+    /* Kunci utama agar bisa di-scroll: */
+    overflow-y: auto; 
+    padding-bottom: 50px; 
 }
 
 .modal.show {
@@ -185,7 +189,7 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
 
 .modal-content {
     background-color: var(--bg-card);
-    margin: 10% auto;
+       margin: 50px auto; 
     padding: 2.5rem;
     border: 1px solid var(--accent-electric);
     border-radius: 12px;
@@ -195,6 +199,9 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
     position: relative;
     transform: translateY(-20px);
     transition: transform 0.3s ease;
+    
+    /* Pastikan max-height dan overflow lama DIHAPUS agar tidak bentrok */
+    height: auto; 
 }
 
 .modal.show .modal-content {
@@ -245,13 +252,13 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
 /* --- DESAIN GAMBAR PADA MODAL --- */
 .modal-image {
     width: 100%;
-    max-height: 350px;
-    object-fit: cover; /* Agar gambar tidak gepeng */
-    object-position: center;
+    max-height: 500px; /* Angka ideal batas tinggi foto */
+    object-fit: contain; /* Memaksa seluruh bagian foto tampil tanpa di-crop */
     border-radius: 8px;
     margin-bottom: 20px;
     border: 1px solid #334155;
-    display: none; /* Akan disembunyikan otomatis jika project tidak punya gambar */
+    display: none;
+    background-color: rgba(0, 0, 0, 0.2); /* Memberi latar belakang samar jika rasio foto sangat berbeda */
 }
 /* =======================================================
    PENGATURAN RESPONSIVE UNTUK LAYAR HP (MOBILE DESIGN)
@@ -329,12 +336,38 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
         grid-template-columns: 1fr; /* Memaksa project tampil berbaris 1 ke bawah */
     }
 
-    /* 7. Merapikan Jendela Pop-up Modal (Detail Project) */
-    .modal-content {
-        width: 90%;
-        padding: 1.5rem;
-        margin-top: 15%; /* Memberi jarak dari atas layar HP */
-    }
+.modal-content {
+    background-color: var(--bg-card);
+    margin: 10% auto;
+    padding: 2.5rem;
+    border: 1px solid var(--accent-electric);
+    border-radius: 12px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 10px 40px rgba(245, 158, 11, 0.2);
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    
+    /* --- KODE BARU UNTUK SCROLL --- */
+    max-height: 85vh; /* Membatasi tinggi pop-up maksimal 85% dari tinggi layar */
+    overflow-y: auto; /* Memunculkan scrollbar vertikal jika konten melebihi batas */
+}
+
+/* (Opsional) Mempercantik tampilan scrollbar agar sesuai dengan tema gelap Anda */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-electric);
+}
     #modal-title {
         font-size: 1.4rem;
     }
