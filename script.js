@@ -11,6 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: 8, title: "Robot Line Follower", date: "Jan 2024 - Jun 2024", description: "Mengembangkan robot pengikut garis digital dengan menggunakan sensor digital dan sistem kendali berbasis mikrokontroler. Merancang dan mengimplementasikan sistem kendali tersebut untuk meningkatkan akurasi pendeteksian garis dan pergerakan. Selain itu, mengimplementasikan robot pengikut garis digital tersebut pada perangkat keras untuk pengujian pada lintasan uji.", tech: "Python, AutoCAD, Robotics", image: "robot.jpg" },
         { id: 9, title: "Analog Line Follower", date: "Agt 2023 - Des 2023", description: "Mengembangkan robot pengikut garis berbasis analog yang mampu mendeteksi dan mengikuti jalur yang telah ditentukan sebelumnya. Proyek ini mencakup perancangan dan integrasi rangkaian elektronik, sensor, motor, serta mekanisme pengendalian. Berkontribusi dalam pembuatan PCB sensor untuk robot pengikut garis, serta menguji sensor tersebut melalui uji coba sederhana menggunakan motor dan penggerak motor.", tech: "Project Management, Python, Analog Electronics", image: "robot.jpg" },
         { id: 10, title: "IoT Hydroponic Water pH Monitoring", date: "2024", description: "Sistem sensor IoT dan dashboard web otomatis untuk pemantauan pH air real-time pada tanaman hidroponik. Sistem ini telah dipatenkan resmi di DJKI (HAKI: EC002025212635).", tech: "IoT, Web Dashboard, Hak Kekayaan Intelektual", image: "iot.jpg" }
+        { id: 11, 
+        title: "FPGA-Based Efficient Goods Counting System", 
+        date: "2024", 
+        description: "Merancang dan mengimplementasikan sistem penghitung barang otomatis untuk skala industri menggunakan board FPGA (Cyclone V 5CEBA4F23C7) dan sensor Inframerah (IR). Sistem ini diprogram menggunakan bahasa VHDL pada software Altera Quartus II. Dilengkapi dengan logika sinkronisasi sinyal (Two-stage synchronizer) dan debouncing untuk mencegah perhitungan ganda, serta konversi BCD untuk menampilkan jumlah objek secara real-time pada 4-digit LED 7-segmen.", 
+        tech: "VHDL, FPGA (Cyclone V), Altera Quartus II, Digital Logic, Hardware Programming", 
+        image: "fpga-project.jpg" 
+    },
     ];
 
     // 2. Logika Pop-up Modal
