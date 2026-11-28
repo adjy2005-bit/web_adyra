@@ -579,3 +579,46 @@ body, a, button, .card, .close-btn {
     font-size: 1.8rem;
     margin-bottom: 10px;
 }
+/* --- EFEK DAFTAR SERTIFIKAT INTERAKTIF --- */
+
+.cert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Jarak antar sertifikat agar tidak terlalu rapat */
+}
+
+.cert-list li {
+    background: rgba(15, 23, 42, 0.4); /* Latar belakang gelap transparan */
+    border-left: 3px solid #334155; /* Garis abu-abu di kiri saat diam */
+    padding: 12px 18px;
+    border-radius: 4px 8px 8px 4px;
+    color: #cbd5e1; /* Warna teks instansi/tanggal */
+    font-size: 0.95rem;
+    line-height: 1.6;
+    transition: all 0.3s ease; /* Animasi mulus */
+    position: relative;
+}
+
+.cert-list li strong {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    font-size: 1rem;
+    display: block; /* Membuat instansi turun ke baris baru jika di HP */
+    margin-bottom: 3px;
+}
+
+/* EFEK SAAT KURSOR MENYENTUH SERTIFIKAT (HOVER) */
+.cert-list li:hover {
+    transform: translateX(12px); /* Bergeser ke kanan */
+    background: rgba(15, 23, 42, 0.8); /* Latar belakang menjadi lebih gelap/tegas */
+    border-left: 4px solid #00f0ff; /* Garis kiri berubah jadi biru neon */
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.1); /* Pendaran cahaya biru di sekeliling kotak */
+}
+
+.cert-list li:hover strong {
+    color: #40c9ff; /* Judul sertifikat ikut menyala biru saat di-hover */
+}
