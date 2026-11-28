@@ -403,3 +403,82 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
     box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15); /* Memancarkan cahaya biru */
     border-color: #00f0ff; /* Garis tepi berubah biru */
 }
+/* --- EFEK BACKGROUND GRID & ANIMASI GEOMETRI --- */
+
+/* 1. Menambahkan Pola Grid Halus ke Body */
+body {
+    background-color: #0b0f19; /* Warna dasar gelap */
+    /* Membuat garis kotak-kotak tipis seperti di gambar */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px; /* Ukuran kotak grid */
+}
+
+/* 2. Kontainer Latar Belakang Animasi */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Pastikan berada paling belakang */
+    overflow: hidden;
+    pointer-events: none; /* Agar tidak menghalangi klik pada website */
+}
+
+/* 3. Pengaturan Partikel Melayang */
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: #38bdf8;
+    opacity: 0.4;
+    border-radius: 1px;
+    animation: floatUp 20s infinite linear;
+}
+
+/* Posisi dan warna partikel disebar */
+.p1 { top: 90%; left: 15%; animation-duration: 25s; background-color: #d4af37; }
+.p2 { top: 80%; left: 75%; animation-duration: 35s; width: 4px; height: 4px; }
+.p3 { top: 95%; left: 50%; animation-duration: 22s; background-color: #8b5cf6; }
+.p4 { top: 85%; left: 85%; animation-duration: 28s; width: 8px; height: 8px; }
+.p5 { top: 75%; left: 5%;  animation-duration: 30s; background-color: #d4af37; }
+
+/* 4. Pengaturan Bentuk Geometri (Wireframe) */
+.wireframe {
+    position: absolute;
+    opacity: 0.25; /* Diredupkan agar menyatu dengan background */
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+    animation: floatRotate 30s infinite ease-in-out;
+}
+
+.w1 {
+    width: 300px;
+    bottom: 5%;
+    right: 10%;
+    animation-duration: 40s;
+}
+
+.w2 {
+    width: 200px;
+    top: 15%;
+    left: 5%;
+    animation-duration: 35s;
+    animation-delay: -10s; /* Memulai animasi lebih awal agar tidak bersamaan */
+}
+
+/* 5. Keyframes (Jalur Animasi) */
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes floatRotate {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); }
+    33% { transform: translateY(-30px) rotate(15deg) scale(1.05); }
+    66% { transform: translateY(20px) rotate(-5deg) scale(0.95); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
