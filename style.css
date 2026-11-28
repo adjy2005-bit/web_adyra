@@ -372,3 +372,34 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
         font-size: 1.4rem;
     }
 }
+/* --- EFEK CAHAYA INTERAKTIF MENGIKUTI KURSOR --- */
+.cursor-glow {
+    position: fixed;
+    top: -150px; /* Posisi awal di luar layar */
+    left: -150px;
+    width: 300px;
+    height: 300px;
+    /* Gradasi cahaya biru neon memudar ke transparan */
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, rgba(0, 0, 0, 0) 60%);
+    border-radius: 50%;
+    pointer-events: none; /* SANGAT PENTING: agar cahaya tidak menghalangi klik mouse */
+    transform: translate(-50%, -50%);
+    z-index: 0; /* Berada di belakang semua teks dan kotak */
+    filter: blur(20px); /* Membuat cahayanya seolah menyebar/glow */
+    transition: width 0.2s, height 0.2s; /* Animasi mulus saat klik */
+}
+
+/* --- UPGRADE INTERAKSI CARD PROJECT --- */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    z-index: 1; /* Memastikan card di atas cahaya background */
+    position: relative;
+    background-color: rgba(15, 23, 42, 0.8); /* Agak transparan agar cahaya di belakangnya membias */
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02); /* Melompat dan membesar sedikit */
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15); /* Memancarkan cahaya biru */
+    border-color: #00f0ff; /* Garis tepi berubah biru */
+}
