@@ -99,3 +99,50 @@ document.addEventListener('mouseup', () => {
         cursorGlow.style.height = '300px';
     }
 });
+// --- LOGIKA KURSOR LISTRIK & ANIMASI JEJAK (TRAIL) ---
+const cursorMain = document.getElementById('cursor-main');
+const sparkContainer = document.getElementById('spark-container');
+let idleTimeout;
+
+document.addEventListener('mousemove', (e) => {
+    if (cursorMain) {
+        // Kursor utama mengikuti pergerakan mouse
+        cursorMain.style.left = e.clientX + 'px';
+        cursorMain.style.top = e.clientY + 'px';
+        
+        // Hapus efek berdenyut (idle) karena kursor sedang bergerak
+        cursorMain.classList.remove('idle-cursor');
+    }
+
+    // Panggil fungsi untuk membuat jejak listrik
+    createSpark(e.clientX, e.clientY);
+
+    // Setel ulang timer: Jika tidak ada pergerakan selama 150ms, nyalakan animasi diam
+    clearTimeout(idleTimeout);
+    idleTimeout = setTimeout(() => {
+        if (cursorMain) cursorMain.classList.add('idle-cursor');
+    }, 150);
+});
+
+// Fungsi memunculkan garis listrik tipis (trail)
+function createSpark(x, y) {
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    
+    // Posisi sedikit diacak di sekitar titik mouse agar efek listrik terlihat tak beraturan
+    const offsetX = (Math.random() - 0.5) * 12;
+    const offsetY = (Math.random() - 0.5) * 12;
+    spark.style.left = (x + offsetX) + 'px';
+    spark.style.top = (y + offsetY) + 'px';
+    
+    // Rotasi acak 360 derajat membentuk pola percikan listrik
+    const rotation = Math.random() * 360;
+    spark.style.transform = `rotate(${rotation}deg)`;
+    
+    sparkContainer.appendChild(spark);
+    
+    // Otomatis hapus elemen listrik dari memori HTML setelah 300 milidetik (0.3s) agar web tidak lemot
+    setTimeout(() => {
+        spark.remove();
+    }, 300);
+}
