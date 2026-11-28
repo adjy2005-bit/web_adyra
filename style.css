@@ -482,3 +482,52 @@ body {
     66% { transform: translateY(20px) rotate(-5deg) scale(0.95); }
     100% { transform: translateY(0px) rotate(0deg) scale(1); }
 }
+/* --- EFEK KURSOR LISTRIK & TRAIL --- */
+
+/* Menyembunyikan kursor bawaan di seluruh halaman */
+body, a, button, .card, .close-btn {
+    cursor: none !important; 
+}
+
+/* Kursor Ikon Listrik Utama */
+#cursor-main {
+    position: fixed;
+    top: 0; left: 0;
+    width: 24px; height: 24px;
+    pointer-events: none; /* Agar klik tembus ke tombol di bawahnya */
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 5px #00f0ff);
+}
+
+/* Animasi kursor berdenyut saat diam (idle) */
+.idle-cursor {
+    animation: pulseLightning 1.5s infinite alternate;
+}
+@keyframes pulseLightning {
+    0% { filter: drop-shadow(0 0 5px #00f0ff); transform: translate(-50%, -50%) scale(1); }
+    100% { filter: drop-shadow(0 0 15px #00f0ff); transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Jejak Listrik Tipis (Sparks) */
+#spark-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+.spark {
+    position: absolute;
+    width: 1.5px; /* Ketebalan garis listrik */
+    height: 15px; /* Panjang garis */
+    background-color: #00f0ff;
+    box-shadow: 0 0 8px #00f0ff;
+    transform-origin: center;
+    animation: zap 0.3s ease-out forwards;
+}
+
+@keyframes zap {
+    0% { opacity: 1; height: 15px; }
+    100% { opacity: 0; height: 2px; transform: scale(0.5); }
+}
