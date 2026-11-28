@@ -71,3 +71,31 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+// --- LOGIKA BACKGROUND INTERAKTIF (KURSOR GLOW) ---
+const cursorGlow = document.querySelector('.cursor-glow');
+
+// Membaca pergerakan kursor di seluruh layar
+document.addEventListener('mousemove', (e) => {
+    if (cursorGlow) {
+        // Menggunakan requestAnimationFrame agar pergerakan kursor sangat mulus (60fps)
+        requestAnimationFrame(() => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+    }
+});
+
+// Memberikan efek klik (cahaya membesar sebentar saat mouse diklik)
+document.addEventListener('mousedown', () => {
+    if (cursorGlow) {
+        cursorGlow.style.width = '200px';
+        cursorGlow.style.height = '200px';
+    }
+});
+
+document.addEventListener('mouseup', () => {
+    if (cursorGlow) {
+        cursorGlow.style.width = '300px';
+        cursorGlow.style.height = '300px';
+    }
+});
