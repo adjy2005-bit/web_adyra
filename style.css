@@ -52,9 +52,9 @@ body {
 
 /* GAMBAR HERO & LENGKUNGAN MERAH */
 .hero-image { flex: 1; display: flex; justify-content: flex-end; position: relative; }
-.image-wrapper { position: relative; border-radius: 150px 150px 20px 20px; background: var(--accent-red); padding: 15px 15px 0 15px; box-shadow: 0 0 30px rgba(220, 38, 38, 0.2); }
+.image-wrapper { position: relative; z-index: 5; border-radius: 150px 150px 20px 20px; background: var(--accent-red); padding: 15px 15px 0 15px; box-shadow: 0 0 30px rgba(220, 38, 38, 0.2); }
 .image-wrapper img { width: 320px; height: 400px; object-fit: cover; border-radius: 140px 140px 15px 15px; filter: contrast(1.05); display: block;}
-.floating-card { position: absolute; bottom: -20px; left: -40px; background: white; color: #333; padding: 1.2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 200px; }
+.floating-card { position: absolute; z-index: 10; bottom: -20px; left: -40px; background: white; color: #333; padding: 1.2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 200px; }
 .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; }
 .dot { width: 10px; height: 10px; background-color: #22c55e; border-radius: 50%; }
 .pulse { animation: pulse 2s infinite; }
@@ -102,15 +102,14 @@ footer { text-align: center; padding: 2rem; background: var(--bg-card); border-t
 /* Base untuk orbit yang dipipihkan (elips) dan dimiringkan ke tengah */
 .orbit-3d {
     position: absolute;
+    z-index: 1; /* <-- Tambahkan baris ini */
     top: 55%; 
     left: 33%;
-    width: 320px; /* Lebar orbit */
-    height: 520px; /* Tinggi orbit (oval vertikal) */
+    width: 320px;
+    height: 520px;
     border-radius: 50%;
     pointer-events: none;
-    /* Dimiringkan 25 derajat agar menyilang dada dan punggung */
     transform: translate(-50%, -50%) rotate(25deg);
-    /* Penting: Maintain posisi 3D saat animasi diputar */
     transform-style: preserve-3d; 
 }
 
