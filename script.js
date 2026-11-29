@@ -153,3 +153,23 @@ function createSpark(x, y) {
         spark.remove();
     }, 300);
 }
+// --- LOGIKA SCROLL REVEAL ---
+function revealElements() {
+    const reveals = document.querySelectorAll('.reveal');
+    
+    for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100; // Jarak dari bawah layar sebelum elemen muncul
+
+        if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add('active');
+        }
+    }
+}
+
+// Pasang sensor pada saat layar di-scroll
+window.addEventListener('scroll', revealElements);
+
+// Jalankan satu kali saat web pertama dibuka agar elemen paling atas langsung muncul
+document.addEventListener("DOMContentLoaded", revealElements);
