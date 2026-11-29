@@ -637,3 +637,24 @@ body, a, button, .card, .close-btn {
 .reveal.delay-1 { transition-delay: 0.1s; }
 .reveal.delay-2 { transition-delay: 0.2s; }
 .reveal.delay-3 { transition-delay: 0.3s; }
+/* --- THUMBNAIL PROJECT LUAR (Mencegah klik iframe agar pop-up tetap jalan) --- */
+.project-thumbnail {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #334155;
+    transition: transform 0.3s ease;
+    pointer-events: none; /* Penting untuk YouTube */
+}
+.card:hover .project-thumbnail { transform: scale(1.03); }
+
+/* --- MEDIA UTAMA DI DALAM MODAL --- */
+.modal-primary-media {
+    width: 100%;
+    height: 300px; /* Ukuran pas untuk video/foto di pop-up */
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #000;
+}
