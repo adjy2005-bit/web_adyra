@@ -208,7 +208,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (media.tagName === 'IFRAME') media.src = ''; 
                 }
             });
-        }, { threshold: 0.5 }); 
+        }, { rootMargin: "200px 0px", threshold: 0.1 }); 
+// rootMargin "200px" membuat video mulai buffering H-200px sebelum masuk layar
 
         document.querySelectorAll('.lazy-media').forEach(media => {
             mediaObserver.observe(media);
