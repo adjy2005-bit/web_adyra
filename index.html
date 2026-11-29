@@ -227,7 +227,7 @@
 </div>
     </main>
 
-   <!-- UI Pop-up Modal untuk Detail Project -->
+<!-- UI Pop-up Modal untuk Detail Project -->
     <div id="projectModal" class="modal">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
@@ -235,17 +235,20 @@
             <p id="modal-date" class="modal-date">Tanggal</p>
             <div class="modal-body">
                 
-                <!-- TEMPAT GAMBAR DOKUMENTASI -->
-                <img id="modal-img" src="" alt="Dokumentasi Project" class="modal-image">
+                <!-- TEMPAT MEDIA UTAMA (Sama dengan Thumbnail yang diklik) -->
+                <div id="modal-primary-media-container"></div>
                 
-                <p id="modal-desc">Deskripsi detail akan muncul di sini.</p>
-                <div class="modal-tech">
+                <p id="modal-desc" style="margin-top: 20px;">Deskripsi detail akan muncul di sini.</p>
+                
+                <!-- FOTO DOKUMENTASI TAMBAHAN (Foto yang ada sebelumnya) -->
+                <img id="modal-img" src="" alt="Dokumentasi Tambahan" class="modal-image" style="margin-top: 20px;">
+                
+                <div class="modal-tech" style="margin-top: 20px;">
                     <strong>Teknologi:</strong> <span id="modal-tech-list"></span>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- Footer Lengkap -->
     <footer class="reveal">
         <p>&copy; 2026 - Muhammad Adjy Jaya Syaputra</p>
