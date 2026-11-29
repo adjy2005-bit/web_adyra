@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // ==========================================
+   // ==========================================
     // 3. RENDER DATA PROJECT & AUTOPLAY OBSERVER
     // ==========================================
     const projectList = document.getElementById('project-list');
@@ -140,8 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
             let modalMediaHTML = ''; 
 
             if (project.youtube) {
-                // Iframe YouTube Autoplay
-                thumbnailHTML = `<iframe data-src="https://www.youtube.com/embed/${project.youtube}?autoplay=1&mute=1&loop=1&playlist=${project.youtube}&controls=0" class="project-thumbnail lazy-media" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                // Iframe YouTube Autoplay (Ditambahkan "&enablejsapi=1" untuk mengaktifkan remot control)
+                thumbnailHTML = `<iframe data-src="https://www.youtube.com/embed/${project.youtube}?autoplay=1&mute=1&loop=1&playlist=${project.youtube}&controls=0&enablejsapi=1" class="project-thumbnail lazy-media" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
                 modalMediaHTML = `<iframe src="https://www.youtube.com/embed/${project.youtube}" class="modal-primary-media" frameborder="0" allowfullscreen></iframe>`;
             } else if (project.video) {
                 // Video MP4 Lokal Autoplay
@@ -194,22 +194,38 @@ document.addEventListener("DOMContentLoaded", () => {
             projectList.appendChild(card);
         });
 
-        // Sensor Intersection Observer untuk Autoplay Media saat masuk layar
+        // Sensor Autoplay Pro Max (Menggunakan Remote API YouTube untuk Play/Pause)
         const mediaObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 const media = entry.target;
+                
                 if (entry.isIntersecting) {
-                    // Masuk layar -> Putar
-                    if (!media.src) media.src = media.getAttribute('data-src'); 
-                    if (media.tagName === 'VIDEO') media.play(); 
+                    // === JIKA KOTAK MASUK LAYAR ===
+                    // 1. Load sumber video jika belum di-load sama sekali
+                    if (!media.getAttribute('src')) {
+                        media.setAttribute('src', media.getAttribute('data-src')); 
+                    }
+                    
+                    // 2. Putar Video
+                    if (media.tagName === 'VIDEO') {
+                        media.play(); 
+                    } else if (media.tagName === 'IFRAME') {
+                        // Tembakkan sinyal 'Play' ke YouTube API tanpa reload
+                        media.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                    }
                 } else {
-                    // Keluar layar -> Jeda
-                    if (media.tagName === 'VIDEO') media.pause(); 
-                    if (media.tagName === 'IFRAME') media.src = ''; 
+                    // === JIKA KOTAK KELUAR LAYAR ===
+                    // JANGAN hapus src-nya! Cukup tekan tombol 'Pause' agar tidak capek loading ulang
+                    if (media.tagName === 'VIDEO') {
+                        media.pause(); 
+                    } else if (media.tagName === 'IFRAME') {
+                        // Tembakkan sinyal 'Pause' ke YouTube API
+                        media.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                    }
                 }
             });
         }, { rootMargin: "200px 0px", threshold: 0.1 }); 
-// rootMargin "200px" membuat video mulai buffering H-200px sebelum masuk layar
+        // rootMargin 200px berfungsi memuat video sesaat sebelum kotaknya benar-benar muncul di layar
 
         document.querySelectorAll('.lazy-media').forEach(media => {
             mediaObserver.observe(media);
