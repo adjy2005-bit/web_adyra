@@ -38,33 +38,59 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // 3. Render Data ke HTML
+// 3. Render Data ke HTML & Logika Autoplay
     const projectList = document.getElementById('project-list');
     
     if (projectList) {
-        projectList.innerHTML = ''; // Hapus teks "Gagal memuat..."
+        projectList.innerHTML = ''; 
         
         projects.forEach(project => {
             const card = document.createElement('div');
-            card.className = 'card';
+            card.className = 'card reveal';
             const shortDesc = project.description.length > 80 ? project.description.substring(0, 80) + "..." : project.description;
 
+            // Menyiapkan tag HTML untuk media di kotak luar (Thumbnail)
+            let thumbnailHTML = '';
+            // Menyiapkan tag HTML untuk media utama di Pop-up Modal (agar YouTube/Video bisa diputar lagi)
+            let modalMediaHTML = ''; 
+
+            if (project.youtube) {
+                // Konfigurasi Autoplay, Mute, & Loop untuk kotak luar
+                thumbnailHTML = `<iframe data-src="https://www.youtube.com/embed/${project.youtube}?autoplay=1&mute=1&loop=1&playlist=${project.youtube}&controls=0" class="project-thumbnail lazy-media" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                // Konfigurasi normal (bersuara) untuk dalam pop-up
+                modalMediaHTML = `<iframe src="https://www.youtube.com/embed/${project.youtube}" class="modal-primary-media" frameborder="0" allowfullscreen></iframe>`;
+            
+            } else if (project.video) {
+                thumbnailHTML = `<video data-src="${project.video}" class="project-thumbnail lazy-media" muted loop playsinline></video>`;
+                modalMediaHTML = `<video src="${project.video}" class="modal-primary-media" controls playsinline></video>`;
+            
+            } else if (project.image) {
+                thumbnailHTML = `<img src="${project.image}" alt="${project.title}" class="project-thumbnail">`;
+                modalMediaHTML = `<img src="${project.image}" alt="${project.title}" class="modal-primary-media">`;
+            }
+
             card.innerHTML = `
+                ${thumbnailHTML}
                 <h3>${project.title}</h3>
                 <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px;">${project.date}</p>
                 <p>${shortDesc}</p>
                 <span class="tech-tag">Lihat Detail &rarr;</span>
             `;
             
+            // Logika saat kartu diklik (Membuka Pop-up)
             card.addEventListener('click', () => {
                 document.getElementById('modal-title').innerText = project.title;
                 document.getElementById('modal-date').innerText = project.date;
                 document.getElementById('modal-desc').innerText = project.description;
                 document.getElementById('modal-tech-list').innerText = project.tech;
                 
+                // Menempatkan media utama (Video/Foto Thumbnail) ke dalam wadah khusus di Modal
+                document.getElementById('modal-primary-media-container').innerHTML = modalMediaHTML;
+                
+                // Menempatkan foto dokumentasi lawas (jika Anda menyediakan properti 'docImage' tambahan di data)
                 const modalImg = document.getElementById('modal-img');
-                if (project.image && modalImg) {
-                    modalImg.src = project.image;
+                if (project.docImage && modalImg) {
+                    modalImg.src = project.docImage;
                     modalImg.style.display = "block";
                 } else if (modalImg) {
                     modalImg.style.display = "none";
@@ -77,8 +103,27 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             projectList.appendChild(card);
         });
+
+        // SENSOR AUTOPLAY (Intersection Observer)
+        const mediaObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const media = entry.target;
+                if (entry.isIntersecting) {
+                    // Masuk layar: load source dan putar
+                    if (!media.src) media.src = media.getAttribute('data-src'); 
+                    if (media.tagName === 'VIDEO') media.play(); 
+                } else {
+                    // Keluar layar: jeda atau hapus source iframe agar hemat RAM
+                    if (media.tagName === 'VIDEO') media.pause(); 
+                    if (media.tagName === 'IFRAME') media.src = ''; 
+                }
+            });
+        }, { threshold: 0.5 }); // Pemicu aktif ketika 50% kotak terlihat
+
+        document.querySelectorAll('.lazy-media').forEach(media => {
+            mediaObserver.observe(media);
+        });
     }
-});
 // --- LOGIKA BACKGROUND INTERAKTIF (KURSOR GLOW) ---
 const cursorGlow = document.querySelector('.cursor-glow');
 
