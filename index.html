@@ -59,6 +59,7 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Portfolio</a></li>
+            <li><a href="#certifications">Certifications</a></li>
         </ul>
         <!-- Tombol Let's Talk terhubung langsung ke WhatsApp Anda -->
         <a href="https://wa.me/6285175094651" target="_blank" class="btn-outline">Let's Talk</a>
@@ -78,7 +79,7 @@
             </div>
         </div>
 
-      <div class="hero-image reveal delay-2">
+        <div class="hero-image reveal delay-2">
             <!-- 3 Cincin yang berputar secara 3D menyilang foto -->
             <div class="orbit-3d orbit-1"></div>
             <div class="orbit-3d orbit-2"></div>
@@ -167,7 +168,7 @@
             </div>
         </section>
 
-        <!-- Section: Projects (Terhubung ke Backend server.js) -->
+        <!-- Section: Projects -->
         <section id="projects" class="section-block">
             <h2 class="section-title reveal">My Projects</h2>
             <!-- Data dari script.js akan masuk ke sini -->
@@ -175,61 +176,316 @@
         </section>
 
         <!-- Section: Achievements & Certifications -->
-        <div class="section-block">
-    <h2 class="section-title reveal">Achievements & Certifications</h2>
-    
-    <div class="cert-container" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 2rem;">
-        
-        <!-- Kategori 1: Penghargaan & HAKI -->
-        <div class="cert-group reveal delay-1">
-            <h3 style="color: #40c9ff; margin-bottom: 15px; font-size: 1.2rem;">🏆 Penghargaan & Hak Kekayaan Intelektual</h3>
-            <ul class="cert-list">
-                <li><strong>Hak Kekayaan Intelektual (HAKI)</strong> - Direktorat Jenderal Kekayaan Intelektual (Okt 2025)</li>
-                <li><strong>Program Kreativitas Mahasiswa (PKM)</strong> - Kemdiktisaintek (Nov 2024)</li>
-            </ul>
-        </div>
+        <section id="certifications" class="section-block">
+            <h2 class="section-title reveal">Achievements & Certifications</h2>
+            
+            <div class="cert-container">
+                
+                <!-- Kategori 1: Penghargaan & HAKI -->
+                <div class="cert-group reveal delay-1">
+                    <h3 class="cert-category-title">🏆 Penghargaan & Hak Kekayaan Intelektual</h3>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <img src="certs/haki.jpg" alt="Sertifikat HAKI" class="cert-thumb" onclick="openCertModal(this.src, 'Hak Kekayaan Intelektual (HAKI)')">
+                            <div class="cert-info">
+                                <h4>Hak Kekayaan Intelektual (HAKI)</h4>
+                                <p>Direktorat Jenderal Kekayaan Intelektual • Nov 2025</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/haki.jpg', 'Hak Kekayaan Intelektual (HAKI)')">🔍 Gambar</button>
+                                    <a href="certs/haki.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
 
-        <!-- Kategori 2: Sertifikasi Profesional & K3 -->
-        <div class="cert-group reveal delay-2">
-            <h3 style="color: #40c9ff; margin-bottom: 15px; font-size: 1.2rem;">🏅 Sertifikasi Profesional & Standar Nasional</h3>
-            <ul class="cert-list">
-                <li><strong>Electrical Engineering Technician (KKNI Level II)</strong> - BNSP (Apr 2023 - Apr 2026)</li>
-                <li><strong>CCNAv7: Switching, Routing, and Wireless Essential</strong> - Cisco Academy (Jul 2024)</li>
-                <li><strong>Sistem Manajemen K3 Berbasis SNI ISO 45001:2018</strong> - Badan Standardisasi Nasional (Nov 2026 - Nov 2027)</li>
-                <li><strong>Manajemen Risiko Berbasis SNI ISO 31000</strong> - Badan Standardisasi Nasional (Nov 2026 - Nov 2027)</li>
-                <li><strong>SNI ISO/IEC 17043:2023 Penilaian Kesesuaian</strong> - Badan Standardisasi Nasional (Nov 2026 - Nov 2027)</li>
-                <li><strong>K3 Mekanik</strong> - Bisa Safety (Apr 2024)</li>
-            </ul>
-        </div>
+                        <div class="cert-card">
+                            <img src="certs/pkm.jpg" alt="Sertifikat PKM" class="cert-thumb" onclick="openCertModal(this.src, 'Program Kreativitas Mahasiswa (PKM)')">
+                            <div class="cert-info">
+                                <h4>Program Kreativitas Mahasiswa (PKM)</h4>
+                                <p>Kemdiktisaintek RI • Nov 2024</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/pkm.jpg', 'Program Kreativitas Mahasiswa (PKM)')">🔍 Gambar</button>
+                                    <a href="certs/pkm.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Kategori 3: IT & Pemrograman -->
-        <div class="cert-group reveal delay-3">
-            <h3 style="color: #40c9ff; margin-bottom: 15px; font-size: 1.2rem;">💻 IT, Data & Pemrograman</h3>
-            <ul class="cert-list">
-                <li><strong>Belajar Penerapan Data Science dengan Microsoft Fabric</strong> - Dicoding Indonesia (Sep 2026 - Sep 2029)</li>
-                <li><strong>CS107: C++ Programming</strong> - Saylor University (Nov 2026)</li>
-                <li><strong>CS102: Introduction to Programming II (Python)</strong> - Saylor University (Nov 2026)</li>
-                <li><strong>CS101: Introduction to Programming I (Python)</strong> - Saylor University (Nov 2026)</li>
-            </ul>
-        </div>
+                <!-- Kategori 2: Sertifikasi Profesional & Standar Nasional -->
+                <div class="cert-group reveal delay-2">
+                    <h3 class="cert-category-title">🏅 Sertifikasi Profesional & Standar Nasional</h3>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <img src="certs/lean-six-sigma.jpg" alt="Lean Six Sigma White Belt" class="cert-thumb" onclick="openCertModal(this.src, 'Lean Six Sigma White Belt Certification')">
+                            <div class="cert-info">
+                                <h4>Lean Six Sigma White Belt Certification</h4>
+                                <p>The Council for Six Sigma Certification (C.S.S.C.) • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/lean-six-sigma.jpg', 'Lean Six Sigma White Belt Certification')">🔍 Gambar</button>
+                                    <a href="certs/lean-six-sigma.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
 
-        <!-- Kategori 4: Pelatihan Teknik -->
-        <div class="cert-group reveal delay-1">
-            <h3 style="color: #40c9ff; margin-bottom: 15px; font-size: 1.2rem;">📜 Pelatihan Teknis & Pengembangan Diri</h3>
-            <ul class="cert-list">
-                <li><strong>Project Based Learning (PBL) - 3 Sertifikat</strong> - Politeknik Negeri Batam (2024, 2025, 2026)</li>
-                <li><strong>Basic Electronics (PCB Design)</strong> - Cursa (Nov 2026)</li>
-                <li><strong>Electrical Safety Training Seminar for Beginners</strong> - Politeknik Negeri Batam (Nov 2023)</li>
-                <li><strong>Pelatihan KNX Building Automation System</strong> - CV. Merah Putih (Nov 2022)</li>
-                <li><strong>Membuat Konten Sosial Media & Laporan Keuangan Excel</strong> - YEC Yureka Edukasi Cipta (2024)</li>
-            </ul>
-        </div>
+                        <div class="cert-card">
+                            <img src="certs/bnsp.jpg" alt="BNSP KKNI Level II" class="cert-thumb" onclick="openCertModal(this.src, 'Electrical Engineering Technician (KKNI Level II)')">
+                            <div class="cert-info">
+                                <h4>Electrical Engineering Technician (KKNI Level II)</h4>
+                                <p>BNSP • Apr 2023 - Apr 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/bnsp.jpg', 'Electrical Engineering Technician (KKNI Level II)')">🔍 Gambar</button>
+                                    <a href="certs/bnsp.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
 
-    </div>
-</div>
+                        <div class="cert-card">
+                            <img src="certs/ccna.jpg" alt="CCNAv7" class="cert-thumb" onclick="openCertModal(this.src, 'CCNAv7: Switching, Routing, and Wireless Essentials')">
+                            <div class="cert-info">
+                                <h4>CCNAv7: Switching, Routing, and Wireless Essentials</h4>
+                                <p>Cisco Networking Academy • Jul 2024</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/ccna.jpg', 'CCNAv7: Switching, Routing, and Wireless Essentials')">🔍 Gambar</button>
+                                    <a href="certs/ccna.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/iso-45001.jpg" alt="SNI ISO 45001:2018" class="cert-thumb" onclick="openCertModal(this.src, 'Sistem Manajemen K3 Berbasis SNI ISO 45001:2018')">
+                            <div class="cert-info">
+                                <h4>Sistem Manajemen K3 Berbasis SNI ISO 45001:2018</h4>
+                                <p>Badan Standardisasi Nasional (BSN) • Nov 2026 - Nov 2027</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/iso-45001.jpg', 'Sistem Manajemen K3 Berbasis SNI ISO 45001:2018')">🔍 Gambar</button>
+                                    <a href="certs/iso-45001.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/iso-31000.jpg" alt="SNI ISO 31000" class="cert-thumb" onclick="openCertModal(this.src, 'Manajemen Risiko Berbasis SNI ISO 31000')">
+                            <div class="cert-info">
+                                <h4>Manajemen Risiko Berbasis SNI ISO 31000</h4>
+                                <p>Badan Standardisasi Nasional (BSN) • Nov 2026 - Nov 2027</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/iso-31000.jpg', 'Manajemen Risiko Berbasis SNI ISO 31000')">🔍 Gambar</button>
+                                    <a href="certs/iso-31000.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/iso-17043.jpg" alt="SNI ISO/IEC 17043:2023" class="cert-thumb" onclick="openCertModal(this.src, 'SNI ISO/IEC 17043:2023 Penilaian Kesesuaian')">
+                            <div class="cert-info">
+                                <h4>SNI ISO/IEC 17043:2023 Penilaian Kesesuaian</h4>
+                                <p>Badan Standardisasi Nasional (BSN) • Nov 2026 - Nov 2027</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/iso-17043.jpg', 'SNI ISO/IEC 17043:2023 Penilaian Kesesuaian')">🔍 Gambar</button>
+                                    <a href="certs/iso-17043.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/k3-mekanik.jpg" alt="K3 Mekanik" class="cert-thumb" onclick="openCertModal(this.src, 'Dasar K3 Mekanik')">
+                            <div class="cert-info">
+                                <h4>Dasar K3 Mekanik</h4>
+                                <p>Bisa Safety • Apr 2024</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/k3-mekanik.jpg', 'Dasar K3 Mekanik')">🔍 Gambar</button>
+                                    <a href="certs/k3-mekanik.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: IT, Data & Pemrograman -->
+                <div class="cert-group reveal delay-3">
+                    <h3 class="cert-category-title">💻 IT, Data & Pemrograman</h3>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <img src="certs/komdigi-dl.jpg" alt="Fundamental of Deep Learning" class="cert-thumb" onclick="openCertModal(this.src, 'Fundamental of Deep Learning - National (44 Jam)')">
+                            <div class="cert-info">
+                                <h4>Fundamental of Deep Learning - National</h4>
+                                <p>KOMDIGI (DTS 2026) • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/komdigi-dl.jpg', 'Fundamental of Deep Learning - National (44 Jam)')">🔍 Gambar</button>
+                                    <a href="certs/komdigi-dl.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/komdigi-ads.jpg" alt="Associate Data Scientist + Python" class="cert-thumb" onclick="openCertModal(this.src, 'Associate Data Scientist + Python - Nasional')">
+                            <div class="cert-info">
+                                <h4>Associate Data Scientist + Python - Nasional</h4>
+                                <p>KOMDIGI (DTS 2026) • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/komdigi-ads.jpg', 'Associate Data Scientist + Python - Nasional')">🔍 Gambar</button>
+                                    <a href="certs/komdigi-ads.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/komdigi-ds.jpg" alt="Pengenalan Data Science" class="cert-thumb" onclick="openCertModal(this.src, 'Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor')">
+                            <div class="cert-info">
+                                <h4>Pengenalan Data Science & Pemanfaatannya</h4>
+                                <p>KOMDIGI (Micro Skill DTS 2026) • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/komdigi-ds.jpg', 'Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor')">🔍 Gambar</button>
+                                    <a href="certs/komdigi-ds.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/dicoding-fabric.jpg" alt="Microsoft Fabric" class="cert-thumb" onclick="openCertModal(this.src, 'Belajar Penerapan Data Science dengan Microsoft Fabric')">
+                            <div class="cert-info">
+                                <h4>Data Science dengan Microsoft Fabric</h4>
+                                <p>Dicoding Indonesia • Sep 2026 - Sep 2029</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/dicoding-fabric.jpg', 'Belajar Penerapan Data Science dengan Microsoft Fabric')">🔍 Gambar</button>
+                                    <a href="certs/dicoding-fabric.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/cs107.jpg" alt="CS107 C++" class="cert-thumb" onclick="openCertModal(this.src, 'CS107: C++ Programming')">
+                            <div class="cert-info">
+                                <h4>CS107: C++ Programming</h4>
+                                <p>Saylor Academy • Nov 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/cs107.jpg', 'CS107: C++ Programming')">🔍 Gambar</button>
+                                    <a href="certs/cs107.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/cs102.jpg" alt="CS102 Python II" class="cert-thumb" onclick="openCertModal(this.src, 'CS102: Introduction to Programming II')">
+                            <div class="cert-info">
+                                <h4>CS102: Introduction to Programming II</h4>
+                                <p>Saylor Academy • Nov 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/cs102.jpg', 'CS102: Introduction to Programming II')">🔍 Gambar</button>
+                                    <a href="certs/cs102.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/cs101.jpg" alt="CS101 Python I" class="cert-thumb" onclick="openCertModal(this.src, 'CS101: Introduction to Programming I')">
+                            <div class="cert-info">
+                                <h4>CS101: Introduction to Programming I</h4>
+                                <p>Saylor Academy • Nov 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/cs101.jpg', 'CS101: Introduction to Programming I')">🔍 Gambar</button>
+                                    <a href="certs/cs101.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 4: Pelatihan Teknis & Pengembangan Diri -->
+                <div class="cert-group reveal delay-1">
+                    <h3 class="cert-category-title">📜 Pelatihan Teknis & Pengembangan Diri</h3>
+                    <div class="cert-grid">
+                        <div class="cert-card">
+                            <img src="certs/mosfet-driver.jpg" alt="MOSFET Driver Basics" class="cert-thumb" onclick="openCertModal(this.src, 'MOSFET Driver Basics (Online Class)')">
+                            <div class="cert-info">
+                                <h4>MOSFET Driver Basics (Online Class)</h4>
+                                <p>Infineon Academy • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/mosfet-driver.jpg', 'MOSFET Driver Basics (Online Class)')">🔍 Gambar</button>
+                                    <a href="certs/mosfet-driver.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/mosfet-fundamentals.jpg" alt="MOSFET Fundamentals Part 1" class="cert-thumb" onclick="openCertModal(this.src, 'MOSFET Fundamentals - Part 1 (Online Class)')">
+                            <div class="cert-info">
+                                <h4>MOSFET Fundamentals - Part 1</h4>
+                                <p>Infineon Academy • Des 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/mosfet-fundamentals.jpg', 'MOSFET Fundamentals - Part 1 (Online Class)')">🔍 Gambar</button>
+                                    <a href="certs/mosfet-fundamentals.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/pbl.jpg" alt="PBL Polibatam" class="cert-thumb" onclick="openCertModal(this.src, 'Project Based Learning (PBL) - 3 Sertifikat')">
+                            <div class="cert-info">
+                                <h4>Project Based Learning (PBL) - 3 Sertifikat</h4>
+                                <p>Politeknik Negeri Batam • 2024 - 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/pbl.jpg', 'Project Based Learning (PBL) - 3 Sertifikat')">🔍 Gambar</button>
+                                    <a href="certs/pbl.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/basic-electronics.jpg" alt="Basic Electronics Cursa" class="cert-thumb" onclick="openCertModal(this.src, 'Basic Electronics (PCB Design)')">
+                            <div class="cert-info">
+                                <h4>Basic Electronics (PCB Design)</h4>
+                                <p>Cursa • Nov 2026</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/basic-electronics.jpg', 'Basic Electronics (PCB Design)')">🔍 Gambar</button>
+                                    <a href="certs/basic-electronics.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/electrical-safety.jpg" alt="Electrical Safety Seminar" class="cert-thumb" onclick="openCertModal(this.src, 'Electrical Safety Training Seminar')">
+                            <div class="cert-info">
+                                <h4>Electrical Safety Training Seminar</h4>
+                                <p>Politeknik Negeri Batam • Nov 2023</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/electrical-safety.jpg', 'Electrical Safety Training Seminar')">🔍 Gambar</button>
+                                    <a href="certs/electrical-safety.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/knx.jpg" alt="Pelatihan KNX" class="cert-thumb" onclick="openCertModal(this.src, 'Pelatihan KNX Building Automation System')">
+                            <div class="cert-info">
+                                <h4>Pelatihan KNX Building Automation System</h4>
+                                <p>CV. Merah Putih • Nov 2022</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/knx.jpg', 'Pelatihan KNX Building Automation System')">🔍 Gambar</button>
+                                    <a href="certs/knx.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <img src="certs/yec.jpg" alt="YEC Excel & Sosmed" class="cert-thumb" onclick="openCertModal(this.src, 'Konten Sosial Media & Laporan Keuangan Excel')">
+                            <div class="cert-info">
+                                <h4>Konten Sosial Media & Laporan Keuangan Excel</h4>
+                                <p>YEC Yureka Edukasi Cipta • 2024</p>
+                                <div class="cert-actions">
+                                    <button class="cert-btn" onclick="openCertModal('certs/yec.jpg', 'Konten Sosial Media & Laporan Keuangan Excel')">🔍 Gambar</button>
+                                    <a href="certs/yec.pdf" target="_blank" class="cert-btn cert-btn-pdf">📄 PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
     </main>
 
-<!-- UI Pop-up Modal untuk Detail Project -->
+    <!-- UI Pop-up Modal untuk Detail Project -->
     <div id="projectModal" class="modal">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
@@ -251,6 +507,16 @@
             </div>
         </div>
     </div>
+
+    <!-- Pop-up Lightbox untuk Perbesar Gambar Sertifikat -->
+    <div id="certModal" class="modal">
+        <div class="modal-content" style="max-width: 820px; text-align: center;">
+            <span class="close-btn" onclick="closeCertModal()">&times;</span>
+            <h2 id="cert-modal-title" style="margin-bottom: 15px;">Sertifikat</h2>
+            <img id="cert-modal-img" src="" alt="Preview Sertifikat" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; border: 1px solid #334155;">
+        </div>
+    </div>
+
     <!-- Footer Lengkap -->
     <footer class="reveal">
         <p>&copy; 2026 - Muhammad Adjy Jaya Syaputra</p>
