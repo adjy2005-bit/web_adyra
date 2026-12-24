@@ -312,3 +312,33 @@ document.addEventListener("DOMContentLoaded", () => {
     // Panggil satu kali di awal agar elemen di atas langsung muncul tanpa perlu scroll
     revealElements();
 });
+// ==========================================
+// 7. LIGHTBOX MODAL GAMBAR SERTIFIKAT
+// ==========================================
+function openCertModal(imgSrc, title) {
+    const certModal = document.getElementById('certModal');
+    const certImg = document.getElementById('cert-modal-img');
+    const certTitle = document.getElementById('cert-modal-title');
+
+    if (certModal && certImg && certTitle) {
+        certImg.src = imgSrc;
+        certTitle.innerText = title;
+        certModal.style.display = 'block';
+        setTimeout(() => { certModal.classList.add('show'); }, 10);
+    }
+}
+
+function closeCertModal() {
+    const certModal = document.getElementById('certModal');
+    if (certModal) {
+        certModal.classList.remove('show');
+        setTimeout(() => { certModal.style.display = 'none'; }, 300);
+    }
+}
+
+window.addEventListener('click', (event) => {
+    const certModal = document.getElementById('certModal');
+    if (event.target === certModal) {
+        closeCertModal();
+    }
+});
